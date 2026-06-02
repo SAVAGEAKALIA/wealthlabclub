@@ -50,7 +50,7 @@ export default function Hero() {
             <div className="text-sm opacity-80">Students Enrolled</div>
           </div>
           <div className="p-4 bg-primary-light/80 rounded-lg backdrop-blur-sm border border-gray-800">
-            <div className="text-4xl font-bold mb-1 gradient-text">4</div>
+            <div className="text-4xl font-bold mb-1 gradient-text">3</div>
             <div className="text-sm opacity-80">Expert Courses</div>
           </div>
           <div className="p-4 bg-primary-light/80 rounded-lg backdrop-blur-sm border border-gray-800">
