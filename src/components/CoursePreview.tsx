@@ -1,4 +1,5 @@
-import { CreditCard, BarChart } from 'lucide-react';
+import { Lightbulb, TrendingUp, Briefcase, Layers, Zap, Award } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 type Course = {
   id: number;
@@ -9,75 +10,98 @@ type Course = {
   features: string[];
   status: 'available' | 'coming-soon';
   popular?: boolean;
-  whopLink?: string;
+  badge?: string;
+  link?: string;
 };
 
 export default function CoursePreview() {
   const courses: Course[] = [
-         {
+    {
       id: 1,
-      slug: 'futures-trading',
-      title: "Futures Trading Masterclass",
-      description: "Master advanced cryptocurrency futures trading strategies and risk management techniques.",
-      icon: <CreditCard className="h-8 w-8" />,
+      slug: 'intro-to-crypto',
+      title: "Intro to Crypto",
+      description: "Complete beginner's guide to digital assets, wallets, and blockchain technology.",
+      icon: <Lightbulb className="h-8 w-8" />,
       features: [
-        "Advanced technical analysis",
-        "Futures contract fundamentals",
-        "Leverage and risk management",
-        "Trading psychology",
-        "Market sentiment analysis"
+        "Blockchain basics explained simply",
+        "Exchange & Wallet Setup Guide",
+        "Security & Scam Prevention"
       ],
       status: 'available',
-      popular: true,
-      whopLink: "https://whop.com/futures-trading-wl/"
+      link: "/courses/intro-to-crypto"
     },
     {
       id: 2,
-      slug: 'technical-analysis',
-      title: "Technical Analysis 101",
-      description: "Learn how to read charts, identify patterns, and make data-driven trading decisions.",
-      icon: <BarChart className="h-8 w-8" />,
+      slug: 'futures-trading-basics',
+      title: "Futures Trading Basics",
+      description: "Learn how to trade leverage safely and profit in both bull and bear markets.",
+      icon: <TrendingUp className="h-8 w-8" />,
       features: [
-        "Chart pattern recognition",
-        "Key technical indicators",
-        "Support and resistance levels",
-        "Trend analysis techniques",
-        "Risk management strategies"
+        "Long vs. Short Strategies",
+        "Strict Risk Management Rules",
+        "Leverage fundamentals"
       ],
       status: 'available',
-      whopLink: "https://whop.com/trading-technical-analysis"
+      popular: true,
+      link: "/courses/futures-course"
     },
     {
       id: 3,
-      slug: 'option-trading-analysis',
-      title: "Option Trading 101",
-      description: "Learn the basics of options trading, for free!",
-      icon: <BarChart className="h-8 w-8" />,
+      slug: 'options-made-simple',
+      title: "Options Made Simple",
+      description: "Master calls, puts, portfolio protection, and income generation strategies.",
+      icon: <Briefcase className="h-8 w-8" />,
       features: [
-        "Options basics for crypto: calls, puts, strikes, expiry",
-        "Why options matter in crypto and when to use them",
-        "Live market streams and strategy sessions",
-        "Interactive Q&A and community learning with a pro derivatives trader",
-        "Starter toolkit to build your plan and grow your skills"
+        "Calls vs. Puts",
+        "Hedging Techniques",
+        "Selling Premium for Income"
       ],
       status: 'available',
-      whopLink: "https://whop.com/options-trading-for-beginners/"
+      link: "/courses/options-course"
     },
     {
       id: 4,
-     slug: 'option-trading-masterclass-analysis',
-      title: "Option Trading Masterclass",
-      description: "Become an options trading expert from scratch.",
-      icon: <BarChart className="h-8 w-8" />,
+      slug: 'starter-pack',
+      title: "Starter Pack Bundle",
+      description: "The perfect 1-2 punch. Build your foundation then learn to actively trade.",
+      icon: <Layers className="h-8 w-8" />,
       features: [
-        "Spreads and multi-leg strategies",
-        "Greeks and practical risk control",
-        "Volatility and IV analysis for entries and exits",
-        "Advanced tactics: straddles and strangles",
-        "Ongoing support with daily newsletter and private Discord"
+        "Intro to Crypto + Futures Course",
+        "All Workbooks & Calculators",
+        "Bundle Discount applied"
       ],
       status: 'available',
-      whopLink: " https://whop.com/options-trading-wl/"
+      badge: "BEST VALUE",
+      link: "/bundles/crypto-futures"
+    },
+    {
+      id: 5,
+      slug: 'traders-toolkit',
+      title: "Trader's Toolkit Bundle",
+      description: "Master both sides of the market. Flexibility with futures, safety with options.",
+      icon: <Zap className="h-8 w-8" />,
+      features: [
+        "Futures Course + Options Course",
+        "Active Trading + Defense",
+        "Bundle Discount applied"
+      ],
+      status: 'available',
+      link: "/bundles/futures-options"
+    },
+    {
+      id: 6,
+      slug: 'trifecta-bundle',
+      title: "The Trifecta Bundle",
+      description: "The ultimate package taking you from absolute zero to a versatile trader.",
+      icon: <Award className="h-8 w-8" />,
+      features: [
+        "All 3 Core Courses",
+        "Ultimate Savings",
+        "Lifetime Updates for All"
+      ],
+      status: 'available',
+      badge: "ULTIMATE",
+      link: "/bundles/trifecta"
     }
     
   ];
@@ -96,7 +120,12 @@ export default function CoursePreview() {
               key={course.id} 
               className="course-card relative"
             >
-              {course.popular && (
+              {course.badge && (
+                <div className="card-badge">
+                  {course.badge}
+                </div>
+              )}
+              {course.popular && !course.badge && (
                 <div className="card-badge">
                   Most Popular
                 </div>
@@ -123,15 +152,13 @@ export default function CoursePreview() {
                   <div className="flex flex-col">
                     <span className="text-sm text-gray-500">Available Now</span>
                   </div>
-                  {course.whopLink && (
-                    <a 
-                      href={course.whopLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  {course.link && (
+                    <Link 
+                      to={course.link}
                       className="btn btn-primary px-4 py-2"
                     >
-                      Enroll Now
-                    </a>
+                      View Details
+                    </Link>
                   )}
                 </div>
               </div>

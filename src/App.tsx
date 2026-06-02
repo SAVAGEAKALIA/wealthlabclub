@@ -28,27 +28,27 @@ function App() {
             <Layout mobileMenuOpen={mobileMenuOpen} toggleMenu={toggleMenu} />
           }
         >
-          <Route index element={<Home />} />
-          <Route path="/courses/futures-trading" element={<FuturesTrading />} />
-          <Route
-            path="/courses/technical-analysis"
-            element={<TechnicalAnalysis />}
-          />
-          <Route path="/courses/bitcoin-crypto" element={<BitcoinCrypto />} />
-          <Route
-            path="/courses/wallets-exchanges"
-            element={<WalletsExchanges />}
-          />
-          <Route
-            path="/courses/options-trading-masterclass"
-            element={<OptionsTradingMasterclass />}
-          />
-          <Route
-            path="/courses/options-trading-basics"
-            element={<OptionsTradingBasics />}
-          />
-          <Route path="/courses/bull-run" element={<BullRun />} />
-          <Route path="/about" element={<AboutPage />} />
+          {/*<Route index element={<Home />} />*/}
+          {/*<Route path="/courses/futures-trading" element={<FuturesTrading />} />*/}
+          {/*<Route*/}
+          {/*  path="/courses/technical-analysis"*/}
+          {/*  element={<TechnicalAnalysis />}*/}
+          {/*/>*/}
+          {/*<Route path="/courses/bitcoin-crypto" element={<BitcoinCrypto />} />*/}
+          {/*<Route*/}
+          {/*  path="/courses/wallets-exchanges"*/}
+          {/*  element={<WalletsExchanges />}*/}
+          {/*/>*/}
+          {/*<Route*/}
+          {/*  path="/courses/options-trading-masterclass"*/}
+          {/*  element={<OptionsTradingMasterclass />}*/}
+          {/*/>*/}
+          {/*<Route*/}
+          {/*  path="/courses/options-trading-basics"*/}
+          {/*  element={<OptionsTradingBasics />}*/}
+          {/*/>*/}
+          {/*<Route path="/courses/bull-run" element={<BullRun />} />*/}
+          {/*<Route path="/about" element={<AboutPage />} />*/}
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -44,42 +44,67 @@ export default function Header({ mobileMenuOpen, toggleMenu }: HeaderProps) {
                   </button>
                   <div className="absolute left-0 mt-2 w-64 rounded-md shadow-lg bg-primary-light border border-gray-800 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
                     <div className="rounded-md ring-1 ring-black ring-opacity-5 py-1">
-                      <Link
-                        to="/courses/futures-trading"
-                        className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"
-                      >
-                        Futures Trading Masterclass
+                      {/*<Link*/}
+                      {/*  to="/courses/futures-trading"*/}
+                      {/*  className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"*/}
+                      {/*>*/}
+                      {/*  Futures Trading Masterclass*/}
+                      {/*</Link>*/}
+                      {/*<Link*/}
+                      {/*  to="/courses/technical-analysis"*/}
+                      {/*  className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"*/}
+                      {/*>*/}
+                      {/*  Technical Analysis 101*/}
+                      {/*</Link>*/}
+                      {/*<Link*/}
+                      {/*  to="/courses/options-trading-masterclass"*/}
+                      {/*  className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"*/}
+                      {/*>*/}
+                      {/*  Options Trading Masterclass*/}
+                      {/*</Link>*/}
+                      {/*<Link*/}
+                      {/*  to="/courses/options-trading-basics"*/}
+                      {/*  className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"*/}
+                      {/*>*/}
+                      {/*  Options Trading 101*/}
+                      {/*</Link>*/}
+                      {/*<Link*/}
+                      {/*  to="/courses/bull-run"*/}
+                      {/*  className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"*/}
+                      {/*>*/}
+                      {/*  Bull Run Cohort*/}
+                      {/*</Link>*/}
+                      {/*<Link to="/courses/bitcoin-crypto" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">*/}
+                      {/*  Bitcoin & Crypto 101*/}
+                      {/*</Link>*/}
+                      {/*<Link to="/courses/wallets-exchanges" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">*/}
+                      {/*  Wallets & Exchanges 101*/}
+                      {/*</Link>*/}
+                      {/*<div className="border-t border-gray-700 my-1"></div>*/}
+
+                      {/*Addition of New Courses*/}
+
+                      {/*<div className="px-4 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">New</div>*/}
+                      <Link to="/courses/intro-to-crypto" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">
+                        Intro to Crypto
                       </Link>
-                      <Link
-                        to="/courses/technical-analysis"
-                        className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"
-                      >
-                        Technical Analysis 101
+                      <Link to="/courses/futures-course" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">
+                        Futures Course
                       </Link>
-                      <Link
-                        to="/courses/options-trading-masterclass"
-                        className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"
-                      >
-                        Options Trading Masterclass
+                      <Link to="/courses/options-course" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">
+                        Options Course
                       </Link>
-                      <Link
-                        to="/courses/options-trading-basics"
-                        className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"
-                      >
-                        Options Trading 101
+                      <div className="border-t border-gray-700 my-1"></div>
+                      <div className="px-4 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">Bundles</div>
+                      <Link to="/bundles/crypto-futures" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">
+                        Starter Pack
                       </Link>
-                      <Link
-                        to="/courses/bull-run"
-                        className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary"
-                      >
-                        Bull Run Cohort
+                      <Link to="/bundles/futures-options" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">
+                        Trader's Toolkit
                       </Link>
-                      {/* <Link to="/courses/bitcoin-crypto" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">
-                        Bitcoin & Crypto 101
+                      <Link to="/bundles/trifecta" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">
+                        The Trifecta
                       </Link>
-                      <Link to="/courses/wallets-exchanges" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-primary">
-                        Wallets & Exchanges 101
-                      </Link> */}
                     </div>
                   </div>
                 </div>
@@ -94,7 +119,7 @@ export default function Header({ mobileMenuOpen, toggleMenu }: HeaderProps) {
 
             <div className="hidden md:block">
               <a
-                href="https://whop.com/futures-trading-wl/"
+                href="https://t.me/WealthLabClub_bot"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-primary"
@@ -128,42 +153,83 @@ export default function Header({ mobileMenuOpen, toggleMenu }: HeaderProps) {
             >
               Home
             </Link>
+            {/*<Link*/}
+            {/*  to="/courses/futures-trading"*/}
+            {/*  className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"*/}
+            {/*>*/}
+            {/*  Futures Trading Masterclass*/}
+            {/*</Link>*/}
+            {/*<Link*/}
+            {/*  to="/courses/technical-analysis"*/}
+            {/*  className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"*/}
+            {/*>*/}
+            {/*  Technical Analysis 101*/}
+            {/*</Link>*/}
+            {/*<Link*/}
+            {/*  to="/courses/options-trading-masterclass"*/}
+            {/*  className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"*/}
+            {/*>*/}
+            {/*  Options Trading Masterclass*/}
+            {/*</Link>*/}
+            {/*<Link*/}
+            {/*  to="/courses/options-trading-basics"*/}
+            {/*  className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"*/}
+            {/*>*/}
+            {/*  Options Trading 101*/}
+            {/*</Link>*/}
+            {/*<Link*/}
+            {/*  to="/bitcoin-crypto"*/}
+            {/*  className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"*/}
+            {/*>*/}
+            {/*  Bitcoin & Crypto 101*/}
+            {/*</Link>*/}
+            {/*<Link*/}
+            {/*  to="/courses/wallets-exchanges"*/}
+            {/*  className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"*/}
+            {/*>*/}
+            {/*  Wallets & Exchanges 101*/}
+            {/*</Link>*/}
+            {/*<div className="border-t border-gray-700 my-2"></div>*/}
+            {/*<div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">New Courses</div>*/}
             <Link
-              to="/futures-trading"
+              to="/courses/intro-to-crypto"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
-              Futures Trading Masterclass
+              Intro to Crypto
             </Link>
             <Link
-              to="/technical-analysis"
+              to="/courses/futures-course"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
-              Technical Analysis 101
+              Futures Course
             </Link>
             <Link
-              to="/options-trading-masterclass"
+              to="/courses/options-course"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
-              Options Trading Masterclass
+              Options Course
+            </Link>
+            <div className="border-t border-gray-700 my-2"></div>
+            <div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">Bundles</div>
+            <Link
+              to="/bundles/crypto-futures"
+              className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
+            >
+              Starter Pack Bundle
             </Link>
             <Link
-              to="/options-trading-basics"
+              to="/bundles/futures-options"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
-              Options Trading 101
+              Trader's Toolkit Bundle
             </Link>
             <Link
-              to="/bitcoin-crypto"
+              to="/bundles/trifecta"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
-              Bitcoin & Crypto 101
+              The Trifecta Bundle
             </Link>
-            <Link
-              to="/wallets-exchanges"
-              className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
-            >
-              Wallets & Exchanges 101
-            </Link>
+            <div className="border-t border-gray-700 my-2"></div>
             <Link
               to="/about"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
