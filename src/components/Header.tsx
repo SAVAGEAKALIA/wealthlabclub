@@ -148,6 +148,7 @@ export default function Header({ mobileMenuOpen, toggleMenu }: HeaderProps) {
         <div className={`md:hidden ${mobileMenuOpen ? "block" : "hidden"}`}>
           <div className="px-2 pt-2 pb-3 space-y-1 bg-primary-dark">
             <Link
+              onClick={toggleMenu}
               to="/"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
@@ -192,18 +193,21 @@ export default function Header({ mobileMenuOpen, toggleMenu }: HeaderProps) {
             {/*<div className="border-t border-gray-700 my-2"></div>*/}
             {/*<div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">New Courses</div>*/}
             <Link
+              onClick={toggleMenu}
               to="/courses/intro-to-crypto"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
               Intro to Crypto
             </Link>
             <Link
+              onClick={toggleMenu}
               to="/courses/futures-course"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
               Futures Course
             </Link>
             <Link
+              onClick={toggleMenu}
               to="/courses/options-course"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
@@ -212,18 +216,21 @@ export default function Header({ mobileMenuOpen, toggleMenu }: HeaderProps) {
             <div className="border-t border-gray-700 my-2"></div>
             <div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">Bundles</div>
             <Link
+              onClick={toggleMenu}
               to="/bundles/crypto-futures"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
               Starter Pack Bundle
             </Link>
             <Link
+              onClick={toggleMenu}
               to="/bundles/futures-options"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
               Trader's Toolkit Bundle
             </Link>
             <Link
+              onClick={toggleMenu}
               to="/bundles/trifecta"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
@@ -231,6 +238,7 @@ export default function Header({ mobileMenuOpen, toggleMenu }: HeaderProps) {
             </Link>
             <div className="border-t border-gray-700 my-2"></div>
             <Link
+              onClick={toggleMenu}
               to="/about"
               className="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-primary"
             >
@@ -238,7 +246,8 @@ export default function Header({ mobileMenuOpen, toggleMenu }: HeaderProps) {
             </Link>
             <div className="pt-4">
               <a
-                href="https://whop.com/futures-trading-wl/"
+                onClick={toggleMenu}
+                href="https://t.me/WealthLabClub_bot"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full btn btn-primary text-center"
