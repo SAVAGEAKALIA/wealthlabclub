@@ -30,7 +30,7 @@ body {
 .site-layout { display: flex; flex-direction: column; min-height: 100vh; }
 .site-layout > main { flex: 1; }
 .store-wrap { width: min(76rem, calc(100% - var(--page-gutter) * 2)); margin-inline: auto; }
-#main-content, #courses, #whats-included, #curriculum, #testimonials { scroll-margin-top: calc(var(--header-height) + 1.125rem); }
+#main-content, #courses, #whats-included, #curriculum, #testimonials, #cookies { scroll-margin-top: calc(var(--header-height) + 1.125rem); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 main :focus:not(:focus-visible) { outline: none; }
 :is(a, button, summary) { touch-action: manipulation; }
@@ -165,6 +165,22 @@ details[open] > summary .disclosure-chevron { transform: rotate(180deg); }
 .bundle-enrol-panel .offer-text-link { display: flex; margin-top: .22rem; font-size: .84rem; }
 .trifecta-mobile-bar { display: none; }
 
+.cookie-notice {
+  position: fixed;
+  z-index: 45;
+  inset-inline-start: 1rem;
+  inset-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+  width: min(24rem, calc(100% - 2rem));
+  padding: .95rem 1rem .8rem;
+  border: 1px solid var(--divider);
+  border-radius: .9rem;
+  background: var(--panel);
+  box-shadow: 0 .5rem 1.5rem rgb(0 0 0 / 30%);
+}
+.cookie-notice h2 { font-size: 1.03rem; font-weight: 670; }
+.cookie-notice p { margin-top: .3rem; color: var(--secondary-text); font-size: .86rem; line-height: 1.45; }
+.cookie-notice-actions { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem .75rem; margin-top: .45rem; }
+
 .policy-page { max-width: 42rem; }
 .policy-page .store-title { margin: .42rem 0 1.08rem; font-size: clamp(2.8rem, 5.7vw, 5rem); }
 .policy-copy { max-width: 40rem; color: var(--secondary-text); line-height: 1.62; }
@@ -219,6 +235,7 @@ details[open] > summary .disclosure-chevron { transform: rotate(180deg); }
   .bundle-courses h3 { font-size: 1.125rem; }
   .bundle-courses p { font-size: .87rem; }
   .trifecta-layout { padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px)); }
+  .trifecta-layout .cookie-notice { inset-block-end: calc(var(--mobile-bar-height) + .75rem + env(safe-area-inset-bottom, 0px)); }
   .trifecta-mobile-bar { position: fixed; z-index: 40; inset: auto 0 0; display: block; padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--divider); background: rgb(12 12 12 / 96%); backdrop-filter: blur(17px); }
   .trifecta-mobile-bar-inner { display: flex; min-height: var(--mobile-bar-height); align-items: center; justify-content: space-between; gap: .46rem; }
   .offer-price--compact { flex-direction: column-reverse; align-items: start; gap: .25rem; }

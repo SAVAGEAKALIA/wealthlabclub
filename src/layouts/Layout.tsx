@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Outlet, useLocation, useMatch, useNavigationType } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import CookieNotice from "../components/CookieNotice";
 import TrifectaMobileBar from "../components/TrifectaMobileBar";
 import { STANDALONE_COURSES, TRIFECTA_NAME, TRIFECTA_PATH } from "../offers";
 
@@ -45,6 +46,7 @@ export default function Layout() {
       <main id="main-content" tabIndex={-1}><Outlet /></main>
       <Footer />
       {onTrifecta && <TrifectaMobileBar />}
+      <CookieNotice />
     </div>
   );
 }

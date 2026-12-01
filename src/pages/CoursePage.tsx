@@ -26,6 +26,7 @@ export default function CoursePage({ course }: { course: Course }) {
               </Link>
             </div>
             <EnrolChoice offerName={course.name} />
+            <Link className="offer-text-link" to="/refund">5-day full refund policy</Link>
           </div>
           <figure className="store-photo course-photo">
             <img src={course.image} alt="" width={960} height={640} fetchPriority="high" />
