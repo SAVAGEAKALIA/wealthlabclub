@@ -1,85 +1,248 @@
-@tailwind  base;
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-html {
-  scroll-behavior: smooth;
+:root {
+  color-scheme: dark;
+  --page: #0a0a0a;
+  --surface: #121212;
+  --panel: #171717;
+  --white: #fff;
+  --secondary-text: #c9ccca;
+  --muted-text: #aeb5b0;
+  --divider: #333633;
+  --accent: #9be6bc;
+  --action: #194c39;
+  --action-hover: #226047;
+  --ease-out: cubic-bezier(.22, .8, .3, 1);
+  --header-height: 4.25rem;
+  --mobile-bar-height: 4.85rem;
+  --page-gutter: clamp(1.25rem, 6vw, 7rem);
 }
 
 body {
-  @apply bg-primary text-gray-100 font-sans;
+  background: var(--page);
+  color: var(--white);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  @apply font-heading;
+.site-layout { display: flex; flex-direction: column; min-height: 100vh; }
+.site-layout > main { flex: 1; }
+.store-wrap { width: min(76rem, calc(100% - var(--page-gutter) * 2)); margin-inline: auto; }
+#main-content, #courses, #whats-included, #curriculum { scroll-margin-top: calc(var(--header-height) + 1.125rem); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+main :focus:not(:focus-visible) { outline: none; }
+:is(a, button, summary) { touch-action: manipulation; }
+.skip-link {
+  position: fixed;
+  inset: .5rem auto auto 1rem;
+  z-index: 60;
+  padding: .7rem 1rem;
+  background: var(--surface);
+  transform: translateY(-150%);
+}
+.skip-link:focus { transform: none; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #242424;
+  background: rgb(10 10 10 / 93%);
+  backdrop-filter: blur(18px);
+}
+.site-nav { position: relative; display: flex; min-height: var(--header-height); align-items: center; justify-content: space-between; gap: 1.2rem; }
+.site-brand { display: inline-flex; min-height: 2.75rem; align-items: center; gap: .65rem; color: var(--white); font-size: .95rem; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+.site-brand-mark { width: 2rem; height: 2rem; overflow: hidden; border: 1px solid #2e2e2e; border-radius: .55rem; background: #141414; }
+.site-nav-links { display: flex; align-items: center; gap: clamp(1.2rem, 3vw, 2.75rem); }
+.site-nav-links a { display: flex; min-height: 2.75rem; align-items: center; color: var(--secondary-text); font-size: .875rem; font-weight: 570; }
+.site-nav-links a:hover, .site-nav-links a[aria-current="page"] { color: var(--white); }
+.mobile-nav-toggle { display: none; }
+
+.store-hero { background: var(--page); border-bottom: 1px solid #242424; }
+.store-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(2rem, 5.5vw, 5.9rem);
+  padding-block: clamp(2.45rem, 3.8vw, 3.85rem);
+}
+.store-title,
+.store-heading { font-weight: 670; }
+.store-title { font-size: clamp(3.35rem, 6.15vw, 6rem); line-height: 1; letter-spacing: -.073em; }
+.home-hero .store-title span, .bundle-hero .store-title span { display: block; }
+.store-heading { font-size: clamp(2rem, 3.55vw, 3.5rem); line-height: 1.06; letter-spacing: -.057em; text-wrap: balance; }
+.store-lead { max-width: 27rem; margin-top: 1.2rem; color: var(--secondary-text); font-size: clamp(1.01rem, 1.45vw, 1.22rem); line-height: 1.5; letter-spacing: -.015em; }
+.store-lead strong, .enrol-choice strong { color: var(--white); font-weight: 640; }
+.store-photo { overflow: hidden; border-radius: clamp(.95rem, 1.65vw, 1.55rem); background: var(--panel); }
+.store-photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72); }
+.feature-photo { aspect-ratio: 1.38; }
+.bundle-hero .feature-photo { aspect-ratio: 1.4; }
+.feature-photo img { object-position: center 49%; }
+.hero-price { margin-top: 1.5rem; }
+
+.offer-price { display: flex; flex-wrap: wrap; align-items: center; gap: .62rem 1rem; font-variant-numeric: tabular-nums; }
+.offer-price-pairs { display: flex; }
+.offer-price-pairs > div + div { margin-inline-start: .9rem; padding-inline-start: .9rem; border-inline-start: 1px solid var(--divider); }
+.offer-price-pairs dd { display: grid; gap: .16rem; white-space: nowrap; }
+.offer-price-pairs s { color: var(--muted-text); font-size: .82rem; line-height: 1.15; text-decoration-thickness: 1px; }
+.offer-price-pairs strong { font-size: clamp(1.55rem, 2.6vw, 2.2rem); font-weight: 700; letter-spacing: -.06em; line-height: 1; }
+.offer-price-pairs small { margin-inline-start: .26rem; }
+.offer-price small, .standalone-price small { color: var(--secondary-text); font-size: .52em; font-weight: 630; letter-spacing: 0; }
+.offer-discount { display: inline-flex; width: fit-content; padding: .29rem .52rem; border-radius: .44rem; background: #193127; color: #b7f1ce; font-size: .75rem; font-weight: 670; line-height: 1.15; white-space: nowrap; }
+.offer-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin-top: 1.4rem; }
+.enrol-link { display: inline-flex; min-height: 3.125rem; align-items: center; justify-content: center; gap: .5rem; padding: .62rem 1.11rem; border: 1px solid #386a55; border-radius: .79rem; background: var(--action); color: var(--white); font-size: .91rem; font-weight: 650; line-height: 1.25; white-space: nowrap; transition: transform 135ms var(--ease-out), background-color 135ms ease; }
+.enrol-link:hover { background-color: var(--action-hover); }
+.enrol-link:active { transform: scale(.975); transition-duration: 80ms; }
+.enrol-link--compact { min-height: 2.75rem; padding-inline: .7rem; border-radius: .7rem; font-size: .82rem; }
+.offer-text-link { display: inline-flex; width: fit-content; min-height: 2.75rem; align-items: center; gap: .43rem; color: var(--accent); font-size: .9rem; font-weight: 620; line-height: 1.35; }
+.offer-text-link:hover { text-decoration: underline; text-underline-offset: .23em; }
+.enrol-choice { max-width: 31rem; margin-top: .52rem; color: var(--secondary-text); font-size: .79rem; line-height: 1.45; }
+
+.store-section { padding-block: clamp(2.75rem, 5vw, 4.6rem); }
+.store-section-muted { background: var(--surface); }
+.comparison-heading { display: flex; align-items: end; justify-content: space-between; gap: .65rem 1.5rem; margin-bottom: 1.65rem; }
+.comparison-heading .store-heading { text-wrap: wrap; }
+.comparison-heading p { color: var(--secondary-text); font-size: .92rem; }
+.comparison-heading strong { color: var(--white); font-weight: 670; white-space: nowrap; }
+.course-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 1.6vw, 1.35rem); }
+.course-grid > li { display: flex; min-width: 0; }
+.comparison-card { display: flex; width: 100%; flex-direction: column; overflow: hidden; border: 1px solid var(--divider); border-radius: .98rem; background: var(--surface); transition: background-color 155ms ease, border-color 155ms ease, transform 155ms var(--ease-out); }
+.comparison-card:hover { border-color: #646b65; background: var(--panel); }
+.comparison-card:active { transform: scale(.987); transition-duration: 80ms; }
+.comparison-card img { width: 100%; height: auto; aspect-ratio: 2.14; object-fit: cover; filter: saturate(.68); background: var(--panel); }
+.comparison-card-copy { display: flex; flex: 1; flex-direction: column; align-items: start; padding: 1.08rem 1.1rem 1rem; }
+.comparison-card h3, .store-row-content h3 { font-size: 1.2rem; font-weight: 665; line-height: 1.2; letter-spacing: -.03em; }
+.comparison-card h3 { min-height: 2.42em; }
+.comparison-card p { margin-top: .42rem; color: var(--secondary-text); font-size: .875rem; line-height: 1.45; }
+.comparison-card .course-audience { margin-top: 0; color: var(--accent); font-size: .78rem; font-weight: 620; }
+.course-card-action { display: inline-flex; align-items: center; gap: .35rem; margin-top: auto; padding-top: .87rem; color: var(--accent); font-size: .84rem; font-weight: 640; }
+
+.course-hero .store-hero-grid { align-items: start; }
+.course-hero .store-title { font-size: clamp(3rem, 5.4vw, 5.25rem); }
+.course-back-link { margin-top: -.3rem; margin-bottom: .62rem; }
+.course-photo { align-self: center; aspect-ratio: 1.14; }
+.course-facts { display: grid; gap: .8rem; max-width: 31rem; margin-top: 1.32rem; }
+.course-facts dt { font-size: .84rem; font-weight: 690; }
+.course-facts dd { margin-top: .19rem; color: var(--secondary-text); font-size: .99rem; line-height: 1.52; }
+.standalone-price { color: var(--white); font-size: 1.32rem; font-weight: 680; font-variant-numeric: tabular-nums; letter-spacing: -.033em; }
+.standalone-price small { font-size: .64em; }
+.course-curriculum { max-width: 48rem; }
+.store-rows { margin-top: 1.2rem; border-top: 1px solid var(--divider); }
+.store-rows > li { border-bottom: 1px solid var(--divider); }
+.store-row-content { padding-block: .96rem; }
+.store-row-content p { margin-top: .28rem; color: var(--secondary-text); font-size: .93rem; line-height: 1.48; }
+.store-row-content h3 > a { display: inline-flex; align-items: center; gap: .42rem; }
+.store-row-content h3 > a svg { flex-shrink: 0; color: var(--accent); }
+.store-row-content h3 > a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.store-disclosure summary { display: flex; min-height: 3.5rem; align-items: center; justify-content: space-between; gap: .8rem; padding-block: .7rem; cursor: pointer; list-style: none; font-size: .99rem; font-weight: 620; }
+.store-disclosure summary::-webkit-details-marker { display: none; }
+.disclosure-chevron { flex-shrink: 0; color: var(--secondary-text); transition: transform 155ms var(--ease-out); }
+details[open] > summary .disclosure-chevron { transform: rotate(180deg); }
+.disclosure-answer { padding: 0 1.1rem 1rem 0; color: var(--secondary-text); font-size: .93rem; line-height: 1.52; }
+.disclosure-answer a, .policy-copy a:not(.enrol-link) { color: var(--accent); text-decoration: underline; text-underline-offset: .19em; }
+.course-lessons li + li { margin-top: .24rem; }
+.course-bundle-link { margin-top: .95rem; }
+
+.bundle-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(16rem, .55fr); align-items: start; gap: clamp(2.2rem, 6vw, 6rem); }
+.bundle-courses .included-bonus { color: var(--accent); font-size: .78rem; font-weight: 650; }
+.bundle-enrol-panel { margin-top: .15rem; padding: clamp(1.25rem, 2.7vw, 2rem); border: 1px solid var(--divider); border-radius: 1.1rem; background: var(--surface); }
+.bundle-enrol-panel h2, .policy-copy h2 { font-size: 1.48rem; font-weight: 670; line-height: 1.15; letter-spacing: -.04em; }
+.bundle-enrol-panel ol { margin: .7rem 0 .95rem; padding-inline-start: 1.12rem; color: var(--secondary-text); list-style-type: decimal; font-size: .9rem; }
+.bundle-enrol-panel li { padding-block: .17rem; }
+.bundle-enrol-panel strong { color: var(--white); }
+.bundle-enrol-panel .offer-text-link { display: flex; margin-top: .22rem; font-size: .84rem; }
+.trifecta-mobile-bar { display: none; }
+
+.policy-page { max-width: 42rem; }
+.policy-page .store-title { margin: .42rem 0 1.08rem; font-size: clamp(2.8rem, 5.7vw, 5rem); }
+.policy-copy { max-width: 40rem; color: var(--secondary-text); line-height: 1.62; }
+.policy-copy h2 { margin-top: 1.55rem; color: var(--white); }
+.policy-copy p { margin-top: .56rem; }
+.policy-copy .enrol-link { margin-top: .8rem; }
+
+.site-footer { border-top: 1px solid var(--divider); background: var(--surface); }
+.site-footer-grid { display: grid; grid-template-columns: 1.2fr 1fr .7fr; gap: 1rem 3rem; padding-block: 2.15rem 1.45rem; }
+.site-footer h2 { margin: .72rem 0 .36rem; color: var(--white); font-size: .86rem; font-weight: 680; }
+.site-footer nav a, .footer-social a { display: inline-flex; min-height: 2rem; align-items: center; color: var(--secondary-text); font-size: .85rem; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.footer-brand p { margin-top: .25rem; color: var(--secondary-text); font-size: .85rem; }
+.footer-social { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.site-copyright { grid-column: 1 / -1; padding-top: .92rem; border-top: 1px solid var(--divider); color: var(--muted-text); font-size: .78rem; }
+
+@media (max-width: 59rem) {
+  .course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .comparison-card h3 { min-height: auto; margin-bottom: .26rem; }
+  .store-hero-grid { gap: 2rem; }
+  .home-hero .store-title, .bundle-hero .store-title { font-size: clamp(3.1rem, 7.15vw, 4.35rem); }
+  .offer-actions { column-gap: .82rem; }
 }
 
-@layer components {
-  .btn {
-    @apply inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 transition-all duration-200;
-  }
-  
-  .btn-primary {
-    @apply bg-gradient-to-r from-gradient-start via-gradient-mid to-gradient-end text-white hover:brightness-110 focus:ring-secondary;
-  }
-  
-  .btn-secondary {
-    @apply bg-gradient-to-r from-gradient-start via-gradient-mid to-gradient-end text-white hover:brightness-110 focus:ring-secondary;
-  }
-  
-  .btn-outline {
-    @apply bg-transparent border-2 border-gradient-mid text-gradient-mid hover:bg-gradient-mid/10 focus:ring-gradient-mid;
-  }
-  
-  .container {
-    @apply mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl;
-  }
-  
-  .section {
-    @apply py-12 md:py-20;
-  }
-  
-  .section-title {
-    @apply text-3xl md:text-4xl font-bold text-white mb-4;
-  }
-  
-  .section-subtitle {
-    @apply text-lg text-gray-400 max-w-3xl mx-auto mb-10;
-  }
-
-  .course-card {
-    @apply bg-primary-light rounded-lg shadow-md overflow-hidden border border-gray-800 transition hover:shadow-lg hover:border-gradient-mid/30 flex flex-col h-full;
-  }
-
-  .card-badge {
-    @apply absolute top-4 right-4 bg-gradient-to-r from-gradient-start to-gradient-end text-white text-xs font-bold px-3 py-1 rounded-full;
-  }
-
-  .newsletter-input {
-    @apply w-full px-4 py-3 rounded-md focus:ring-2 focus:ring-gradient-mid focus:border-transparent border border-gray-700 bg-primary-light text-white;
-  }
-  
-  .gradient-text {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gradient-start via-gradient-mid to-gradient-end;
-  }
-  
-  .gradient-border {
-    @apply border border-gradient-mid hover:border-gradient-end transition-colors;
-  }
-  
-  .gradient-icon-bg {
-    @apply bg-gradient-to-r from-gradient-start to-gradient-end text-white;
-  }
+@media (max-width: 45rem) {
+  :root { --header-height: 3.65rem; }
+  .mobile-nav-toggle { display: inline-flex; min-height: 2.75rem; min-width: 2.75rem; align-items: center; justify-content: center; gap: .43rem; padding: .42rem .58rem; border-radius: .55rem; font-size: .84rem; font-weight: 620; }
+  .mobile-nav-toggle:active { background: var(--panel); }
+  .site-nav-links { display: none; position: absolute; top: 100%; right: 0; width: min(17rem, 100%); max-height: calc(100dvh - var(--header-height)); overflow-y: auto; flex-direction: column; align-items: stretch; gap: 0; padding: .32rem .7rem; border: 1px solid var(--divider); border-radius: .76rem; background: var(--panel); box-shadow: 0 12px 26px rgb(0 0 0 / 32%); }
+  .site-nav-links[data-open="true"] { display: flex; }
+  .site-nav-links a { padding-inline: .4rem; }
+  .store-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 1.03rem; padding-block: 1.55rem 1.35rem; }
+  .home-hero .store-title, .bundle-hero .store-title { font-size: clamp(2.65rem, 11.45vw, 4.35rem); line-height: .98; }
+  .store-lead { margin-top: .78rem; font-size: .99rem; line-height: 1.44; }
+  .feature-photo { aspect-ratio: 2.06; }
+  .bundle-hero .feature-photo { height: clamp(6rem, 26vw, 7.8rem); aspect-ratio: auto; }
+  .bundle-hero .feature-photo img { object-position: center 47%; }
+  .hero-price { margin-top: .96rem; }
+  .offer-actions { margin-top: .9rem; }
+  .enrol-link { min-height: 2.75rem; }
+  .offer-text-link { font-size: .85rem; }
+  .enrol-choice { margin-top: .43rem; }
+  .store-section { padding-block: 2.22rem; }
+  .comparison-heading { flex-direction: column; align-items: start; gap: .42rem; margin-bottom: 1.12rem; }
+  .course-hero .store-title { font-size: clamp(2.55rem, 10.9vw, 4.12rem); }
+  .course-photo { aspect-ratio: 2.3; }
+  .course-facts { margin-top: 1rem; gap: .69rem; }
+  .course-facts dd { font-size: .94rem; }
+  .bundle-content { grid-template-columns: minmax(0, 1fr); gap: 1.55rem; padding-top: 1.43rem; }
+  .bundle-courses { margin-top: .75rem; }
+  .bundle-courses .store-row-content { padding-block: .7rem; }
+  .bundle-courses h3 { font-size: 1.125rem; }
+  .bundle-courses p { font-size: .87rem; }
+  .trifecta-layout { padding-bottom: calc(var(--mobile-bar-height) + env(safe-area-inset-bottom, 0px)); }
+  .trifecta-mobile-bar { position: fixed; z-index: 40; inset: auto 0 0; display: block; padding-bottom: env(safe-area-inset-bottom, 0px); border-top: 1px solid var(--divider); background: rgb(12 12 12 / 96%); backdrop-filter: blur(17px); }
+  .trifecta-mobile-bar-inner { display: flex; min-height: var(--mobile-bar-height); align-items: center; justify-content: space-between; gap: .46rem; }
+  .offer-price--compact { flex-direction: column-reverse; align-items: start; gap: .25rem; }
+  .offer-price--compact .offer-discount { padding: .22rem .37rem; font-size: .68rem; }
+  .offer-current { font-size: 1rem; font-weight: 700; letter-spacing: -.03em; white-space: nowrap; }
+  .offer-current small { font-size: .75em; font-weight: 520; }
+  .site-footer-grid { grid-template-columns: 1fr 1fr; gap: .62rem 1.12rem; padding-block: 1.55rem; }
+  .footer-brand { grid-column: 1 / -1; }
+  .site-footer nav a { min-height: 2.75rem; line-height: 1.32; }
 }
 
-@keyframes fab-entrance {
-  from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.8);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
+@media (max-width: 31.25rem) {
+  .course-grid { grid-template-columns: minmax(0, 1fr); gap: .73rem; }
+  .comparison-card { display: grid; grid-template-columns: minmax(0, 1fr) 5.58rem; }
+  .comparison-card img { order: 2; align-self: center; width: 4.9rem; height: 4.9rem; aspect-ratio: 1; border-radius: .64rem; }
+  .comparison-card-copy { padding: .8rem .78rem .71rem .87rem; }
+  .comparison-card h3 { font-size: 1.06rem; }
+  .comparison-card p { margin-top: .27rem; font-size: .82rem; }
+  .comparison-card .course-audience { font-size: .75rem; }
+  .course-card-action { padding-top: .45rem; }
 }
-  
+
+@media (max-width: 23rem) {
+  .home-hero .store-title, .bundle-hero .store-title { font-size: clamp(2.35rem, 11.75vw, 2.75rem); }
+  .offer-actions { column-gap: .65rem; }
+  .offer-text-link { font-size: .81rem; }
+  .offer-current { font-size: .91rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enrol-link, .comparison-card, .disclosure-chevron { transition: none; }
+  .enrol-link:active, .comparison-card:active { transform: none; }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .site-header, .trifecta-mobile-bar { background: var(--page); backdrop-filter: none; }
+}

@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function About() {
   const teamMembers = [
     {
@@ -34,9 +32,9 @@ export default function About() {
 
   return (
     <div className="bg-black text-white">
-      <div className="container mx-auto px-4 py-24 pt-32">
+      <div className="store-wrap store-section">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl md:text-5xl font-bold mb-12 gradient-text mt-16">
+          <h1 id="page-title" tabIndex={-1} className="store-title mb-9">
             About Wealth Lab
           </h1>
 
@@ -65,7 +63,7 @@ export default function About() {
           </div>
 
           <div className="my-16">
-            <h2 className="text-3xl font-bold mb-12 text-center gradient-text">
+            <h2 className="text-3xl font-bold mb-12 text-center">
               Meet Our Experts
             </h2>
 
@@ -73,7 +71,7 @@ export default function About() {
               {teamMembers.map((member, index) => (
                 <div
                   key={index}
-                  className="bg-gray-800 rounded-xl overflow-hidden transition-transform hover:scale-105"
+                  className="bg-primary-light rounded-xl overflow-hidden"
                 >
                   <div className="aspect-square overflow-hidden">
                     <img
@@ -95,12 +93,12 @@ export default function About() {
           </div>
 
           <div className="my-16">
-            <h2 className="text-3xl font-bold mb-8 gradient-text">
+            <h2 className="text-3xl font-bold mb-8">
               Our Approach
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-              <div className="bg-gray-800 p-8 rounded-xl">
+              <div className="bg-primary-light p-8 rounded-xl">
                 <h3 className="text-xl font-bold mb-4">Practical Knowledge</h3>
                 <p className="text-gray-300">
                   We focus on real-world applications and strategies that you
@@ -108,7 +106,7 @@ export default function About() {
                 </p>
               </div>
 
-              <div className="bg-gray-800 p-8 rounded-xl">
+              <div className="bg-primary-light p-8 rounded-xl">
                 <h3 className="text-xl font-bold mb-4">Expert Guidance</h3>
                 <p className="text-gray-300">
                   Learn directly from industry professionals with years of
@@ -116,7 +114,7 @@ export default function About() {
                 </p>
               </div>
 
-              <div className="bg-gray-800 p-8 rounded-xl">
+              <div className="bg-primary-light p-8 rounded-xl">
                 <h3 className="text-xl font-bold mb-4">Community Support</h3>
                 <p className="text-gray-300">
                   Join a community of like-minded individuals on the same
@@ -127,13 +125,13 @@ export default function About() {
           </div>
 
           <div className="my-16">
-            <h2 className="text-3xl font-bold mb-8 gradient-text">
+            <h2 className="text-3xl font-bold mb-8">
               Our Values
             </h2>
 
             <div className="space-y-8">
               <div className="flex items-start">
-                <div className="bg-gradient-to-r from-blue-500 to-green-400 rounded-full p-3 mr-5 mt-1">
+                <div className="bg-primary-light border border-white/15 rounded-full p-3 mr-5 mt-1">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-6 w-6 text-white"
@@ -161,7 +159,7 @@ export default function About() {
               </div>
 
               <div className="flex items-start">
-                <div className="bg-gradient-to-r from-blue-500 to-green-400 rounded-full p-3 mr-5 mt-1">
+                <div className="bg-primary-light border border-white/15 rounded-full p-3 mr-5 mt-1">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-6 w-6 text-white"
@@ -189,7 +187,7 @@ export default function About() {
               </div>
 
               <div className="flex items-start">
-                <div className="bg-gradient-to-r from-blue-500 to-green-400 rounded-full p-3 mr-5 mt-1">
+                <div className="bg-primary-light border border-white/15 rounded-full p-3 mr-5 mt-1">
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     className="h-6 w-6 text-white"
@@ -218,12 +216,12 @@ export default function About() {
           </div>
 
           <div className="my-16">
-            <h2 className="text-3xl font-bold mb-12 text-center gradient-text">
+            <h2 className="text-3xl font-bold mb-12 text-center">
               Our Moderators
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-gray-800 rounded-xl overflow-hidden transition-transform hover:scale-105">
+              <div className="bg-primary-light rounded-xl overflow-hidden">
                 <div className="aspect-square overflow-hidden">
                   <img
                     src="https://imagedelivery.net/FIZL8110j4px64kO6qJxWA/d938e0c9-91b0-4ffa-c415-76ab18dee100/public"
@@ -242,7 +240,7 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="bg-gray-800 rounded-xl overflow-hidden transition-transform hover:scale-105">
+              <div className="bg-primary-light rounded-xl overflow-hidden">
                 <div className="aspect-square overflow-hidden">
                   <img
                     src="https://imagedelivery.net/FIZL8110j4px64kO6qJxWA/12a71bcc-8ef4-4232-9e33-66552cc5ad00/public"
@@ -265,7 +263,7 @@ export default function About() {
                 </div>
               </div>
 
-              <div className="bg-gray-800 rounded-xl overflow-hidden transition-transform hover:scale-105">
+              <div className="bg-primary-light rounded-xl overflow-hidden">
                 <div className="aspect-square overflow-hidden">
                   <img
                     src="https://imagedelivery.net/FIZL8110j4px64kO6qJxWA/a6f5060f-880c-4582-13a5-30bd31f8db00/public"

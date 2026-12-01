@@ -3,9 +3,6 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
-      animation: {
-        'fab-entrance': 'fab-entrance 0.5s ease-out 0.5s both',
-      },
       colors: {
         primary: {
           DEFAULT: '#121212', // Changed from #050505 to a slightly lighter shade

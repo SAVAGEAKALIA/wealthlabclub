@@ -1,67 +1,31 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { useState } from "react";
-import App from "./App.tsx";
-import Layout from "./layouts/Layout.tsx";
-import Home from "./pages/Home.tsx";
-import About from "./pages/About.tsx";
-import FuturesTrading from "./pages/FuturesTrading.tsx";
-import TechnicalAnalysis from "./pages/TechnicalAnalysis.tsx";
-import OptionsTradingMasterclass from "./pages/OptionsTradingMasterclass.tsx";
-import OptionsTradingBasics from "./pages/OptionsTradingBasics.tsx";
-import BitcoinCrypto from "./pages/BitcoinCrypto.tsx";
-import WalletsExchanges from "./pages/WalletsExchanges.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./layouts/Layout";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import NotFound from "./pages/NotFound";
+import CoursePage from "./pages/CoursePage";
+import ComboTrifecta from "./pages/ComboTrifecta";
+import { PrivacyPolicy, RefundPolicy } from "./pages/SitePolicies";
+import { COURSE_COMPARISON_PATH, STANDALONE_COURSES, TRIFECTA_PATH } from "./offers";
 import "./index.css";
-import BullRun from "./pages/BullRun.tsx";
-import IntroToCrypto from "./pages/IntroToCrypto.tsx";
-import FuturesCourse from "./pages/FuturesCourse.tsx";
-import OptionsCourse from "./pages/OptionsCourse.tsx";
-import ComboCryptoFutures from "./pages/ComboCryptoFutures.tsx";
-import ComboFuturesOptions from "./pages/ComboFuturesOptions.tsx";
-import ComboTrifecta from "./pages/ComboTrifecta.tsx";
 
 function AppWithRoutes() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const toggleMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-
   return (
     <BrowserRouter>
       <Routes>
-        <Route
-          path="/"
-          element={
-            <Layout mobileMenuOpen={mobileMenuOpen} toggleMenu={toggleMenu} />
-          }
-        >
+        <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
-          {/*<Route path="/courses/futures-trading" element={<FuturesTrading />} />*/}
-          {/*<Route*/}
-          {/*  path="/courses/technical-analysis"*/}
-          {/*  element={<TechnicalAnalysis />}*/}
-          {/*/>*/}
-          {/*<Route*/}
-          {/*  path="/courses/options-trading-masterclass"*/}
-          {/*  element={<OptionsTradingMasterclass />}*/}
-          {/*/>*/}
-          {/*<Route*/}
-          {/*  path="/courses/options-trading-basics"*/}
-          {/*  element={<OptionsTradingBasics />}*/}
-          {/*/>*/}
-          {/*<Route path="/courses/bitcoin-crypto" element={<BitcoinCrypto />} />*/}
-          {/*<Route path="/courses/wallets-exchanges" element={<WalletsExchanges />} />*/}
-          {/*<Route path="/courses/bull-run" element={<BullRun />} />*/}
-          <Route path="/courses/intro-to-crypto" element={<IntroToCrypto />} />
-          <Route path="/courses/futures-course" element={<FuturesCourse />} />
-          <Route path="/courses/options-course" element={<OptionsCourse />} />
-          <Route path="/bundles/crypto-futures" element={<ComboCryptoFutures />} />
-          <Route path="/bundles/futures-options" element={<ComboFuturesOptions />} />
-          <Route path="/bundles/trifecta" element={<ComboTrifecta />} />
+          {STANDALONE_COURSES.map((course) => (
+            <Route key={course.path} path={course.path} element={<CoursePage key={course.path} course={course} />} />
+          ))}
+          <Route path={TRIFECTA_PATH} element={<ComboTrifecta />} />
+          <Route path="/bundles/crypto-futures" element={<Navigate to={COURSE_COMPARISON_PATH} replace />} />
+          <Route path="/bundles/futures-options" element={<Navigate to={COURSE_COMPARISON_PATH} replace />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/refund" element={<RefundPolicy />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
