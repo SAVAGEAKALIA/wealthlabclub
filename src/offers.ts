@@ -1,3 +1,11 @@
+import {
+  chartMiniLesson,
+  cryptoMiniLesson,
+  futuresMiniLesson,
+  optionsMiniLesson,
+  type MiniLesson,
+} from "./miniLessons";
+
 export const TELEGRAM_BOT_URL = "https://t.me/WealthLabClub_bot";
 export const TELEGRAM_ADMIN_URL: string | undefined = import.meta.env.VITE_TELEGRAM_ADMIN_URL?.trim();
 
@@ -34,6 +42,7 @@ export interface Course {
   audience: string;
   description: string;
   image: string;
+  miniLesson: MiniLesson;
   curriculum: readonly (CourseModule | CourseTopic)[];
 }
 
@@ -41,6 +50,7 @@ export const CORE_COURSES: readonly Course[] = [
   {
     name: "Intro to Crypto",
     path: "/courses/intro-to-crypto",
+    miniLesson: cryptoMiniLesson,
     audienceLabel: "For complete beginners",
     audience: "Start here if you’re new to crypto and want to understand how it works.",
     description: "Understand how crypto works, choose a wallet and spot common scams.",
@@ -63,6 +73,7 @@ export const CORE_COURSES: readonly Course[] = [
   {
     name: "Mastering Technical Analysis",
     path: "/courses/technical-analysis",
+    miniLesson: chartMiniLesson,
     audienceLabel: "For learners ready to read charts",
     audience: "For learners who know the basics of crypto and want to make sense of price charts.",
     description: "Read candlesticks, identify trends and use support and resistance to plan a trade.",
@@ -85,6 +96,7 @@ export const CORE_COURSES: readonly Course[] = [
   {
     name: "Futures Course",
     path: "/courses/futures-course",
+    miniLesson: futuresMiniLesson,
     audienceLabel: "For learners familiar with spot markets",
     audience: "A good fit if you know how spot trades work and want to understand futures contracts.",
     description: "Learn how futures orders, leverage and position risk work.",
@@ -109,6 +121,7 @@ export const CORE_COURSES: readonly Course[] = [
 export const OPTIONS_COURSE: Course = {
   name: "Options Course",
   path: "/courses/options-course",
+  miniLesson: optionsMiniLesson,
   audienceLabel: "For learners with basic market knowledge",
   audience: "A good fit if you understand basic market terms and want to learn how options work.",
   description: "Understand calls and puts, choose a strike and expiry, and learn how options can hedge risk.",

@@ -5,6 +5,8 @@ import { StandalonePrice } from "../components/OfferPrice";
 import { COURSE_COMPARISON_PATH, TRIFECTA_NAME, TRIFECTA_PATH, type Course } from "../offers";
 
 export default function CoursePage({ course }: { course: Course }) {
+  const lesson = course.miniLesson;
+
   return (
     <>
       <section className="store-hero course-hero" aria-labelledby="page-title">
@@ -33,6 +35,30 @@ export default function CoursePage({ course }: { course: Course }) {
           </figure>
         </div>
       </section>
+
+      <section className="store-section store-section-muted" aria-labelledby="mini-lesson">
+        <div className="store-wrap">
+          <p className="lesson-label">Free mini lesson</p>
+          <h2 className="store-heading lesson-title" id="mini-lesson" tabIndex={-1}>{lesson.title}</h2>
+          <div className="mini-lesson-grid">
+            <p className="mini-lesson-explanation">{lesson.explanation}</p>
+            <div className="lesson-example">
+              <h3>{lesson.exampleTitle}</h3>
+              <p>{lesson.example}</p>
+            </div>
+          </div>
+          <div className="lesson-check">
+            <p>{lesson.question}</p>
+            <details className="store-disclosure">
+              <summary>
+                Reveal the answer <ChevronDown className="disclosure-chevron" size={17} aria-hidden="true" />
+              </summary>
+              <p className="disclosure-answer">{lesson.answer}</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
       <section className="store-wrap store-section" aria-labelledby="curriculum">
         <div className="course-curriculum">
           <h2 className="store-heading" id="curriculum" tabIndex={-1}>Curriculum</h2>
@@ -45,7 +71,7 @@ export default function CoursePage({ course }: { course: Course }) {
                       {entry.title} <ChevronDown className="disclosure-chevron" size={17} aria-hidden="true" />
                     </summary>
                     <ul className="disclosure-answer course-lessons">
-                      {entry.lessons.map((lesson) => <li key={lesson}>{lesson}</li>)}
+                      {entry.lessons.map((item) => <li key={item}>{item}</li>)}
                     </ul>
                   </details>
                 ) : (

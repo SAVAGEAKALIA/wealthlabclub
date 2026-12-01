@@ -10,7 +10,7 @@ export default function Hero({ bundlePage = false }: { bundlePage?: boolean }) {
       <div className="store-wrap store-hero-grid">
         <div>
           <h1 className="store-title" id="page-title" tabIndex={-1}>
-            <span>{TRIFECTA_TITLE_LINES[0]}</span>{" "}<span>{TRIFECTA_TITLE_LINES[1]}</span>
+            <span>{TRIFECTA_TITLE_LINES[0]}</span>{" "}<span className="hero-accent">{TRIFECTA_TITLE_LINES[1]}</span>
           </h1>
           <p className="store-lead">
             Learn crypto fundamentals, read price charts and understand futures.{" "}
