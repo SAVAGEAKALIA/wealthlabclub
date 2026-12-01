@@ -1,7 +1,6 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { NOTICE_COOKIE_DAYS, NOTICE_COOKIE_NAME } from "../components/CookieNotice";
 import {
   COURSE_COMPARISON_PATH,
   REFUND_INSTRUCTIONS,
@@ -75,11 +74,7 @@ export function PrivacyPolicy() {
 
       <section>
         <h2 id="cookies" tabIndex={-1}>Cookies and external links</h2>
-        <p>
-          When you dismiss the cookie notice, this site saves a preference cookie called{" "}
-          <code>{NOTICE_COOKIE_NAME}</code>. It remembers your dismissal for up to {NOTICE_COOKIE_DAYS} days.
-          You can clear it in your browser settings to see the notice again.
-        </p>
+        <p>You can browse this website without cookies set by Wealth Lab Club.</p>
         <p>
           When you follow a link to Telegram, X or Substack, that service’s privacy and cookie policies
           apply to your visit.

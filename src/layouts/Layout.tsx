@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import { Outlet, useLocation, useMatch, useNavigationType } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
-import CookieNotice from "../components/CookieNotice";
 import TrifectaMobileBar from "../components/TrifectaMobileBar";
 import { STANDALONE_COURSES, TRIFECTA_NAME, TRIFECTA_PATH } from "../offers";
 
@@ -19,6 +18,18 @@ export default function Layout() {
   const onTrifecta = useMatch(TRIFECTA_PATH);
   const location = useLocation();
   const navigationType = useNavigationType();
+
+  useEffect(() => {
+    const retiredCookie = "wealthlab_cookie_notice=";
+    try {
+      if (document.cookie.split(";").some((cookie) => cookie.trim().startsWith(retiredCookie))) {
+        const secure = window.location.protocol === "https:" ? "; Secure" : "";
+        document.cookie = retiredCookie + "; Path=/; Max-Age=0; SameSite=Lax" + secure;
+      }
+    } catch {
+      // Cookie access can be blocked by browser settings.
+    }
+  }, []);
 
   useEffect(() => {
     const pathname = location.pathname.replace(/\/$/, "") || "/";
@@ -46,7 +57,6 @@ export default function Layout() {
       <main id="main-content" tabIndex={-1}><Outlet /></main>
       <Footer />
       {onTrifecta && <TrifectaMobileBar />}
-      <CookieNotice />
     </div>
   );
 }
