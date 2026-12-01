@@ -30,7 +30,7 @@ body {
 .site-layout { display: flex; flex-direction: column; min-height: 100vh; }
 .site-layout > main { flex: 1; }
 .store-wrap { width: min(76rem, calc(100% - var(--page-gutter) * 2)); margin-inline: auto; }
-#main-content, #courses, #whats-included, #curriculum { scroll-margin-top: calc(var(--header-height) + 1.125rem); }
+#main-content, #courses, #whats-included, #curriculum, #testimonials { scroll-margin-top: calc(var(--header-height) + 1.125rem); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 main :focus:not(:focus-visible) { outline: none; }
 :is(a, button, summary) { touch-action: manipulation; }
@@ -102,6 +102,16 @@ main :focus:not(:focus-visible) { outline: none; }
 
 .store-section { padding-block: clamp(2.75rem, 5vw, 4.6rem); }
 .store-section-muted { background: var(--surface); }
+.testimonial-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+.testimonial-track::-webkit-scrollbar { display: none; }
+.testimonial-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+
 .comparison-heading { display: flex; align-items: end; justify-content: space-between; gap: .65rem 1.5rem; margin-bottom: 1.65rem; }
 .comparison-heading .store-heading { text-wrap: wrap; }
 .comparison-heading p { color: var(--secondary-text); font-size: .92rem; }
